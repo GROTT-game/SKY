@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="SKY personal AI command center">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <title>SKY — Command Center</title>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="SKY home">
+        <span class="brand-mark">S</span>
+        <span><strong>SKY</strong><small>PERSONAL SYSTEM</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <a class="nav-link active" href="#overview"><span>◈</span> Overview</a>
+        <a class="nav-link" href="#assistant"><span>✳</span> Assistant</a>
+        <a class="nav-link" href="#devices"><span>▦</span> Devices</a>
+        <a class="nav-link" href="#automations"><span>⌘</span> Automations</a>
+        <a class="nav-link" href="#settings"><span>⚙</span> Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-pill"><i></i><span>LOCAL SYSTEM</span><b id="sideStatus">ONLINE</b></div>
+        <div class="version">SKY FOUNDATION <span>v0.1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">S</span><strong>SKY</strong></div>
+        <div class="breadcrumb">WORKSPACE <span>/</span> OVERVIEW</div>
+        <div class="top-actions"><span class="local-tag"><i></i> LOCAL MODE</span><div class="avatar">S</div></div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> YOUR SYSTEM IS READY</div>
+          <h1>Command center<span>.</span></h1>
+          <p>Your space. Your devices. Your rules.</p>
+        </div>
+        <div class="date-chip" id="dateLabel">SYSTEM DATE</div>
+      </section>
+
+      <section class="status-grid" aria-label="System status">
+        <article class="status-card primary-card">
+          <div class="card-top"><span>CORE STATUS</span><span class="tiny-icon">◈</span></div>
+          <div class="status-value"><i class="green-dot"></i><strong id="coreStatus">Online</strong></div>
+          <p>SKY local service is running</p>
+          <div class="card-foot"><span>HOST</span><b>WINDOWS PC</b></div>
+        </article>
+        <article class="status-card">
+          <div class="card-top"><span>AI ENGINE</span><span class="tiny-icon">✳</span></div>
+          <div class="status-value"><strong class="muted-value">Not connected</strong></div>
+          <p>No AI provider configured</p>
+          <div class="card-foot"><span>MODE</span><b>OFFLINE</b></div>
+        </article>
+        <article class="status-card">
+          <div class="card-top"><span>PHONE LINK</span><span class="tiny-icon">▣</span></div>
+          <div class="status-value"><strong class="muted-value">Not paired</strong></div>
+          <p>Android companion is next</p>
+          <div class="card-foot"><span>CONNECTION</span><b>NOT SET UP</b></div>
+        </article>
+      </section>
+
+      <div class="section-heading"><div><div class="eyebrow">CONTROL LAYER</div><h2>Your workspace</h2></div><span class="section-note">FOUNDATION BUILD</span></div>
+      <section class="workspace-grid">
+        <article class="panel assistant-panel" id="assistant">
+          <div class="panel-heading"><div class="panel-icon">✳</div><div><h3>SKY Assistant</h3><p>Your central command interface</p></div><span class="coming">NOT CONFIGURED</span></div>
+          <div class="assistant-display">
+            <div class="orb"><div class="orb-core"></div></div>
+            <div><strong>Awaiting its first connection</strong><p>The assistant engine will be added as a separate module.</p></div>
+          </div>
+          <div class="disabled-input"><span>AI chat will appear here...</span><button disabled>↗</button></div>
+        </article>
+
+        <article class="panel" id="devices">
+          <div class="panel-heading"><div class="panel-icon blue">▦</div><div><h3>Connected devices</h3><p>SKY ecosystem</p></div></div>
+          <div class="device-row"><div class="device-icon">▣</div><div class="device-info"><strong>Windows PC</strong><small>This device · Host</small></div><span class="device-state"><i></i> ACTIVE</span></div>
+          <div class="device-row"><div class="device-icon">▯</div><div class="device-info"><strong>Android phone</strong><small>Companion app</small></div><span class="device-state pending">NOT PAIRED</span></div>
+          <div class="device-row"><div class="device-icon">⌂</div><div class="device-info"><strong>Smart environment</strong><small>Room and device controls</small></div><span class="device-state pending">NOT CONNECTED</span></div>
+        </article>
+
+        <article class="panel" id="automations">
+          <div class="panel-heading"><div class="panel-icon violet">⌘</div><div><h3>Automations</h3><p>Actions that you approve</p></div></div>
+          <div class="empty-state"><div class="empty-symbol">⌁</div><strong>No automations yet</strong><p>Future automations will show a preview and ask before running.</p></div>
+        </article>
+
+        <article class="panel privacy-panel">
+          <div class="panel-heading"><div class="panel-icon green">◇</div><div><h3>Privacy controls</h3><p>Nothing activates without your permission</p></div></div>
+          <div class="privacy-row"><span>Camera access</span><b class="off-label">OFF</b></div>
+          <div class="privacy-row"><span>Microphone access</span><b class="off-label">OFF</b></div>
+          <div class="privacy-row"><span>Room awareness</span><b class="off-label">OFF</b></div>
+          <p class="privacy-foot">These features are not active or recording. They will require explicit setup and controls.</p>
+        </article>
+      </section>
+
+      <section class="panel settings-panel" id="settings">
+        <div class="panel-heading"><div class="panel-icon">⚙</div><div><h3>Quick settings</h3><p>Basic local preferences</p></div></div>
+        <form id="settingsForm" class="settings-form">
+          <label>Assistant name<input id="assistantName" maxlength="24" value="SKY"></label>
+          <label>Appearance<select id="themeSelect"><option value="midnight">Midnight</option><option value="light">Light</option></select></label>
+          <button class="save-button" type="submit">Save settings <span>↗</span></button>
+        </form>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </section>
+      <footer>SKY <span>·</span> BUILT TO BE YOURS <span class="footer-right">LOCAL-FIRST BY DESIGN</span></footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
